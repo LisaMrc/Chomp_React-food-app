@@ -1,0 +1,87 @@
+.filter-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 3rem;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-button {
+  background-color: white;
+  border: 1px solid var(--middle-gray);
+  padding: 5px 10px;
+  color: var(--middle-gray);
+  border-radius: 0.5rem;
+}
+
+.dropdown-content {
+  position: absolute;
+  background: white;
+  border: 1px solid var(--middle-gray);
+  padding: 10px;
+  border-radius: 1rem;
+  min-width: 150px;
+  z-index: 100;
+  max-height: 300px;
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+}
+
+.dropdown:hover .dropdown-content {
+  opacity: 1;
+  visibility: visible;
+}
+
+.ingredient-dropdown .dropdown-content {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(100px, 1fr));
+  gap: 0.5rem 2rem;
+  min-width: 300px;
+  max-width: 90vw;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.tag-dropdown .dropdown-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 300px;
+}
+
+.dropdown-content label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: normal;
+  word-break: break-word;
+}
+
+@media screen and (max-width: 600px) {
+  .ingredient-dropdown .dropdown-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    width: 90vw;
+    padding: 0.5rem;
+  }
+
+  .ingredient-dropdown .dropdown-content label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    white-space: nowrap;
+  }
+}

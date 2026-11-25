@@ -1,3 +1,5 @@
+import "./Searchbar.css";
+
 export default function Searchbar({ search, setSearch }) {
   return (
     <div className="search">

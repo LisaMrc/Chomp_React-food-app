@@ -1,4 +1,5 @@
 import MealCard from "./MealCard";
+import "./MealGallery.css"
 
 export default function MealGallery({
   meals,
