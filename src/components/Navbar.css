@@ -40,7 +40,7 @@
 }
 
 .nav-item:hover {
-  color: var(--chomp-red);
+  color: var(--ketchup);
 }
 
 @media (max-width: 768px) {

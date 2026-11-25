@@ -1,7 +1,6 @@
 :root {
-  --chomp-red: #aa0000;
-  --chomp-blue: #09758b;
-  --chomp-yellow: #d3b037;
+  --ketchup: #aa0000;
+  --mustard: #d3b037;
   --light-gray: #f3f4f6;
   --middle-gray: #c6c6c6;
 }
@@ -18,29 +17,39 @@
   src: local(Momcake-Bold), url("/assets/Fonts/Momcake-Bold.otf");
 }
 
-body {
+h1 {
+  font-family: "Momcake-Bold";
+  font-weight: normal;
+  font-size: 70px;
+}
+
+h2 {
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: 20%;
+}
+
+h3 {
+  font-family: "Momcake-Bold";
+  font-size: 25px;
+}
+
+body,
+p {
   font-family: "Quicksand";
-  margin: 0;
-  padding: 0;
-  overflow-x: hidden;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.small {
+  font-family: "Quicksand";
+  font-weight: 500;
+  font-size: 12px;
 }
 
 a {
   text-decoration: none;
   color: black;
-}
-
-h1 {
-  font-family: "Momcake-Bold";
-  font-weight: normal;
-  font-size: 64px;
-  margin: 0;
-}
-
-h2 {
-  font-weight: 500;
-  font-size: 1rem;
-  letter-spacing: 0.2rem;
 }
 
 input {

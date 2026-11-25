@@ -1,8 +1,3 @@
-h3 {
-  font-family: "Momcake";
-  font-size: 2rem;
-}
-
 article {
   display: flex;
   flex-direction: column;
@@ -14,7 +9,7 @@ article {
 }
 
 .button-red {
-  background-color: var(--chomp-red);
+  background-color: var(--ketchup);
   color: white;
   border: 0px;
   align-self: stretch;
@@ -27,10 +22,10 @@ article {
 
 .button-red-inline {
   background-color: white;
-  border: 1px solid var(--chomp-red);
+  border: 1px solid var(--ketchup);
   padding: 0.8rem;
   cursor: pointer;
-  color: var(--chomp-red);
+  color: var(--ketchup);
   border-radius: 0.5rem;
   margin-top: 2vh;
   margin-left: 2vw;

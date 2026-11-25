@@ -16,7 +16,7 @@ export default function MealCard({
         <img id="meal-picture" src={strMealThumb} alt={strMeal} />
         <div id="meal-description">
           <h3>{strMeal}</h3>
-          <p>{strArea}</p>
+          <p class="small">{strArea}</p>
         </div>
       </Link>
       <button
