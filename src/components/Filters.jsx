@@ -14,12 +14,14 @@ export default function Filters({
   selectedTags,
   handleTagChange,
   mealsSortBy,
-  setMealsSortBy,
+  setMealsSortBy
 }) {
   return (
     <div className="filter-container">
       <div className="dropdown category-dropdown">
-        <button className="dropdown-button">Category</button>
+        <button className="dropdown-button">
+          <span className="bold">Category</span>
+        </button>
         <div className="dropdown-content">
           {categories.map((category) => (
             <label key={category}>
@@ -28,14 +30,16 @@ export default function Filters({
                 checked={selectedCategories.includes(category)}
                 onChange={() => handleCategoryChange(category)}
               />
-              {category}
+              <span>{category}</span>
             </label>
           ))}
         </div>
       </div>
 
       <div className="dropdown area-dropdown">
-        <button className="dropdown-button">Area</button>
+        <button className="dropdown-button">
+          <span className="bold">Area</span>
+        </button>
         <div className="dropdown-content">
           {areas.map((area) => (
             <label key={area}>
@@ -51,7 +55,9 @@ export default function Filters({
       </div>
 
       <div className="dropdown ingredient-dropdown">
-        <button className="dropdown-button">Ingredients</button>
+        <button className="dropdown-button">
+          <span className="bold">Ingredients</span>
+        </button>
         <div className="dropdown-content">
           {ingredients.map((ingredient) => (
             <label key={ingredient} className="ingredient-item">
@@ -67,7 +73,9 @@ export default function Filters({
       </div>
 
       <div className="dropdown tag-dropdown">
-        <button className="dropdown-button">Tags</button>
+        <button className="dropdown-button">
+          <span className="bold">Tags</span>
+        </button>
         <div className="dropdown-content">
           {tags.map((tag) => (
             <label key={tag} className="tag-item">
@@ -84,7 +92,7 @@ export default function Filters({
 
       <div className="dropdown">
         <select
-          className="dropdown-button"
+          className="dropdown-button body bold"
           id="meal-sort"
           value={mealsSortBy}
           onChange={(e) => setMealsSortBy(e.target.value)}

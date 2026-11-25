@@ -31,11 +31,14 @@ h2 {
 
 h3 {
   font-family: "Momcake-Bold";
-  font-size: 25px;
+  font-size: 18px;
+  margin: 0;
 }
 
 body,
-p {
+.body,
+p,
+span {
   font-family: "Quicksand";
   font-weight: 500;
   font-size: 16px;
@@ -57,26 +60,16 @@ a {
 }
 
 input {
-  font-family: "Quicksand";
   background-color: var(--light-gray);
   border: none;
   padding: 0.7rem 10rem 0.7rem 1rem;
   border-radius: 1rem;
 }
 
-.ingredient-item,
-.tag-item {
-  white-space: nowrap;
-}
-
 button {
   cursor: pointer;
-  border: 2px var(--ketchup);
+  border: 2px solid var(--ketchup);
   border-radius: 10px;
   color: var(--ketchup);
-}
-
-.tag {
-    background-color: var(--light-gray);
-    border-radius: 20px;
+  background: none;
 }

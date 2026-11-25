@@ -15,7 +15,7 @@ export default function Navbar({}) {
       </div>
       <div className="navbar-right">
         <Link to="/favorites" className="nav-item">
-          <p class="bold">Favorite recipes</p>
+          <p className="bold">Favorite recipes</p>
           <img src="/assets/Icons/heart.svg" alt="Heart Icon" />
         </Link>
       </div>

@@ -8,7 +8,7 @@ export default function MealCard({
   strMealThumb,
   strArea,
   onToggleFavorite,
-  isFavorite,
+  isFavorite
 }) {
   return (
     <div id="meal-card">
@@ -16,14 +16,14 @@ export default function MealCard({
         <img id="meal-picture" src={strMealThumb} alt={strMeal} />
         <div id="meal-description">
           <h3>{strMeal}</h3>
-          <p class="small">{strArea}</p>
+          <p className="tag small">{strArea}</p>
         </div>
       </Link>
       <button
         className={`heart-button ${isFavorite ? "favorited" : ""}`}
         onClick={() => onToggleFavorite(idMeal)}
       >
-        Favorite ♡
+        <span className="bold">Favorite ♡</span>
       </button>
     </div>
   );

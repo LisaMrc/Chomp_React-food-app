@@ -67,6 +67,10 @@
   word-break: break-word;
 }
 
+.ingredient-item {
+  white-space: nowrap;
+}
+
 @media screen and (max-width: 600px) {
   .ingredient-dropdown .dropdown-content {
     display: flex;

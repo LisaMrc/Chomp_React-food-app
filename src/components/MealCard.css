@@ -17,26 +17,19 @@
 
 #meal-description {
   padding: 10px;
-  color: #000000;
 }
 
-#meal-description h3 {
-  font-size: 18px;
-  margin: 0;
-}
-
-.meal-description-line {
-  color: #353535;
-  font-size: 12px;
-  margin: 5px 0;
+.tag {
+  background-color: var(--light-gray);
+  border-radius: 20px;
+  width: fit-content;
+  padding: 0px 10px;
 }
 
 .heart-button {
-  background: none;
   border: none;
-  cursor: pointer;
   transition: color 0.3s;
-  margin-bottom: 0.5rem;
+  color: black;
 }
 
 .heart-button.favorited {
