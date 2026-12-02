@@ -1,10 +1,12 @@
-import { useState, useEffect } from 'react';
-import { fetchRandomMeal } from '../api/mealDb';
+import { useState, useEffect } from "react";
+import { fetchRandomMeal } from "../api/mealDb";
+import MealCard from "./MealCard";
 
-function RecipeRawTest() {
-  const [data, setData] = useState(null);
+export default function MealCardTest() {
+  const [meal, setMeal] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [isFavorite, setIsFavorite] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -15,7 +17,7 @@ function RecipeRawTest() {
         setError(null);
         const json = await fetchRandomMeal();
         if (active) {
-          setData(json);
+          setMeal(json.meals?.[0] ?? null);
         }
       } catch (err) {
         if (active) {
@@ -37,12 +39,16 @@ function RecipeRawTest() {
 
   if (loading) return <p>Chargement...</p>;
   if (error) return <p>Erreur : {error}</p>;
+  if (!meal) return <p>Aucune recette trouvée.</p>;
 
   return (
-    <p style={{ whiteSpace: 'pre-wrap' }}>
-      {JSON.stringify(data, null, 2)}
-    </p>
+    <MealCard
+      idMeal={meal.idMeal}
+      strMeal={meal.strMeal}
+      strMealThumb={meal.strMealThumb}
+      strArea={meal.strArea}
+      isFavorite={isFavorite}
+      onToggleFavorite={() => setIsFavorite((prev) => !prev)}
+    />
   );
 }
-
-export default RecipeRawTest;
