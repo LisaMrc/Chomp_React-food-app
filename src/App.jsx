@@ -8,6 +8,7 @@ import Header from "./components/Header";
 import MealGallery from "./components/MealGallery";
 import Searchbar from "./components/Searchbar";
 import Filters from "./components/Filters";
+import RecipeRawTest from "./components/RecipeRawTest";
 
 function getStored(key, fallback) {
   try {
@@ -177,6 +178,9 @@ export default function App() {
       <Navbar />
       <Header />
       <Searchbar search={search} setSearch={setSearch} />
+
+      <h1>Test The Meal DB</h1>
+      <RecipeRawTest />
 
       <Filters
         categories={categories}
