@@ -9,6 +9,7 @@ import MealGallery from "./components/MealGallery";
 import Searchbar from "./components/Searchbar";
 import Filters from "./components/Filters";
 import { useRandomMeals } from "./hooks/useRandomMeals";
+import { useMealSearch } from "./hooks/useMealSearch";
 
 function getStored(key, fallback) {
   try {
@@ -20,7 +21,18 @@ function getStored(key, fallback) {
 }
 
 export default function App() {
+  // Search meals
+  const randomMeals = useRandomMeals(12);
+
+  //   Search
   const [search, setSearch] = useState(() => getStored("search", ""));
+  const searchResults = useMealSearch(search);
+  const isSearching = search.trim() !== "";
+
+  //   Display
+  const { meals, loading, error } = isSearching ? searchResults : randomMeals;
+
+  //   Filters (WIP)
   const [mealsSortBy, setMealsSortBy] = useState(() =>
     getStored("mealsSortBy", "idMeal")
   );
@@ -45,6 +57,7 @@ export default function App() {
   );
   const [tags, setTags] = useState([]);
 
+  //   Favorites (WIP)
   const [favorites, setFavorites] = useState(() => {
     try {
       const stored = localStorage.getItem("favorites");
@@ -53,8 +66,6 @@ export default function App() {
       return [];
     }
   });
-
-  const { meals, loading, error } = useRandomMeals(12);
 
   useEffect(() => {
     setCategories([...new Set(MealsData.map((meal) => meal.strCategory))]);
@@ -201,8 +212,12 @@ export default function App() {
       <h3>The Meal DB gallery</h3>
       <MealGallery
         meals={meals}
+        loading={loading}
+        error={error}
         favorites={favorites}
         onToggleFavorite={toggleFavorite}
+        isFiltering={isSearching}
+        onResetFilters={() => setSearch("")}
       />
 
       <NewsSlider />

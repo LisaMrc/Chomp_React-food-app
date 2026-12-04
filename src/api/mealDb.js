@@ -34,3 +34,19 @@ export async function fetchRandomMeals(count = 10) {
 
   return [...meals.values()];
 }
+
+const SEARCH_MEALS_URL = "https://www.themealdb.com/api/json/v1/1/search.php";
+
+export async function searchMeals(query, signal) {
+  const response = await fetch(
+    `${SEARCH_MEALS_URL}?s=${encodeURIComponent(query)}`,
+    { signal }
+  );
+
+  if (!response.ok) {
+    throw new Error(`Erreur HTTP : ${response.status}`);
+  }
+
+  const json = await response.json();
+  return json.meals ?? [];
+}
