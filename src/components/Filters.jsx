@@ -98,7 +98,7 @@ export default function Filters({
           onChange={(e) => setMealsSortBy(e.target.value)}
         >
           <option value="idMeal">Sort by latest</option>
-          <option value="strMeal">Sort by name</option>
+          <option value="strMeal">Sort by Name (A–Z)</option>
         </select>
       </div>
     </div>

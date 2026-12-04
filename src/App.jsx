@@ -21,7 +21,7 @@ function getStored(key, fallback) {
 }
 
 export default function App() {
-  // Search meals
+  // Fetch random meals
   const randomMeals = useRandomMeals(12);
 
   //   Search
@@ -33,10 +33,6 @@ export default function App() {
   const { meals, loading, error } = isSearching ? searchResults : randomMeals;
 
   //   Filters (WIP)
-  const [mealsSortBy, setMealsSortBy] = useState(() =>
-    getStored("mealsSortBy", "idMeal")
-  );
-
   const [selectedCategories, setSelectedCategories] = useState(() =>
     getStored("selectedCategories", [])
   );
@@ -98,6 +94,19 @@ export default function App() {
       prev.includes(id) ? prev.filter((favId) => favId !== id) : [...prev, id]
     );
   };
+
+  //   Sort
+  const [mealsSortBy, setMealsSortBy] = useState(() =>
+    getStored("mealsSortBy", "idMeal")
+  );
+
+  const sortedMeals = useMemo(() => {
+    return [...meals].sort((a, b) =>
+      mealsSortBy === "idMeal"
+        ? Number(b.idMeal) - Number(a.idMeal)
+        : a.strMeal.localeCompare(b.strMeal)
+    );
+  }, [meals, mealsSortBy]);
 
   useEffect(() => {
     localStorage.setItem("search", JSON.stringify(search));
@@ -209,9 +218,8 @@ export default function App() {
         setMealsSortBy={setMealsSortBy}
       />
 
-      <h3>The Meal DB gallery</h3>
       <MealGallery
-        meals={meals}
+        meals={sortedMeals}
         loading={loading}
         error={error}
         favorites={favorites}
