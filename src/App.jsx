@@ -8,7 +8,7 @@ import Header from "./components/Header";
 import MealGallery from "./components/MealGallery";
 import Searchbar from "./components/Searchbar";
 import Filters from "./components/Filters";
-import RecipeRawTest from "./components/RecipeRawTest";
+import { useRandomMeals } from "./hooks/useRandomMeals";
 
 function getStored(key, fallback) {
   try {
@@ -53,6 +53,8 @@ export default function App() {
       return [];
     }
   });
+
+  const { meals, loading, error } = useRandomMeals(12);
 
   useEffect(() => {
     setCategories([...new Set(MealsData.map((meal) => meal.strCategory))]);
@@ -179,9 +181,6 @@ export default function App() {
       <Header />
       <Searchbar search={search} setSearch={setSearch} />
 
-      <h1>Test The Meal DB</h1>
-      <RecipeRawTest />
-
       <Filters
         categories={categories}
         selectedCategories={selectedCategories}
@@ -199,8 +198,9 @@ export default function App() {
         setMealsSortBy={setMealsSortBy}
       />
 
+      <h3>The Meal DB gallery</h3>
       <MealGallery
-        meals={filteredMealsData}
+        meals={meals}
         favorites={favorites}
         onToggleFavorite={toggleFavorite}
       />
