@@ -10,6 +10,7 @@ import Searchbar from "./components/Searchbar";
 import Filters from "./components/Filters";
 import { useRandomMeals } from "./hooks/useRandomMeals";
 import { useMealSearch } from "./hooks/useMealSearch";
+import useCategories from "../hooks/useCategories";
 
 function getStored(key, fallback) {
   try {
@@ -21,7 +22,7 @@ function getStored(key, fallback) {
 }
 
 export default function App() {
-  // Fetch random meals
+  // Display random meals on start
   const randomMeals = useRandomMeals(12);
 
   //   Search
@@ -32,11 +33,8 @@ export default function App() {
   //   Display
   const { meals, loading, error } = isSearching ? searchResults : randomMeals;
 
-  //   Filters (WIP)
-  const [selectedCategories, setSelectedCategories] = useState(() =>
-    getStored("selectedCategories", [])
-  );
-  const [categories, setCategories] = useState([]);
+  //   Filters
+  const { categories, loadingCategories, errorCategories } = useCategories();
 
   const [selectedAreas, setSelectedAreas] = useState(() =>
     getStored("selectedAreas", [])
@@ -173,8 +171,6 @@ export default function App() {
 
       return (
         meal.strMeal.toLowerCase().includes(search.toLowerCase()) &&
-        (selectedCategories.length === 0 ||
-          selectedCategories.includes(meal.strCategory)) &&
         (selectedAreas.length === 0 || selectedAreas.includes(meal.strArea)) &&
         (selectedIngredients.length === 0 ||
           selectedIngredients.every((ing) => mealIngredients.includes(ing))) &&
@@ -186,14 +182,7 @@ export default function App() {
         ? (a.idMeal || 0) - (b.idMeal || 0)
         : a.strMeal.localeCompare(b.strMeal)
     );
-  }, [
-    search,
-    mealsSortBy,
-    selectedCategories,
-    selectedAreas,
-    selectedIngredients,
-    selectedTags
-  ]);
+  }, [search, mealsSortBy, selectedAreas, selectedIngredients, selectedTags]);
 
   return (
     <div>
