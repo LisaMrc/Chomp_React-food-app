@@ -10,7 +10,7 @@ import Searchbar from "./components/Searchbar";
 import Filters from "./components/Filters";
 import { useRandomMeals } from "./hooks/useRandomMeals";
 import { useMealSearch } from "./hooks/useMealSearch";
-import useCategories from "../hooks/useCategories";
+import { useCategories } from "./hooks/useCategories";
 
 function getStored(key, fallback) {
   try {
@@ -34,7 +34,13 @@ export default function App() {
   const { meals, loading, error } = isSearching ? searchResults : randomMeals;
 
   //   Filters
-  const { categories, loadingCategories, errorCategories } = useCategories();
+
+//   Categories
+    const { categories, loadingCategories, errorCategories } = useCategories();
+
+  const [selectedCategories, setSelectedCategories] = useState(() =>
+    getStored("selectedCategories", [])
+  );
 
   const [selectedAreas, setSelectedAreas] = useState(() =>
     getStored("selectedAreas", [])
@@ -62,7 +68,6 @@ export default function App() {
   });
 
   useEffect(() => {
-    setCategories([...new Set(MealsData.map((meal) => meal.strCategory))]);
     setAreas([...new Set(MealsData.map((meal) => meal.strArea))]);
 
     const allIngredients = new Set();

@@ -1,9 +1,10 @@
+// Fetch all categories from API
 
 import { useEffect, useState } from "react";
 
-const API_URL = "https://www.themealdb.com/api/json/v1/1";
+const API_URL = "https://www.themealdb.com/api/json/v1/1/categories.php";
 
-const useCategories = () => {
+export function useCategories() {
   const [categories, setCategories] = useState([]);
   const [loadingCategories, setLoadingCategories] = useState(true);
   const [errorCategories, setErrorCategories] = useState(null);
@@ -35,8 +36,8 @@ const useCategories = () => {
   return {
     categories,
     loadingCategories,
-    errorCategories,
+    errorCategories
   };
-};
+}
 
 export default useCategories;
