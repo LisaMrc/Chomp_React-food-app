@@ -11,6 +11,7 @@ import Filters from "./components/Filters";
 import { useRandomMeals } from "./hooks/useRandomMeals";
 import { useMealSearch } from "./hooks/useMealSearch";
 import { useCategories } from "./hooks/useCategories";
+import { useMealsByCategory } from "./hooks/useMealsByCategory";
 
 function getStored(key, fallback) {
   try {
@@ -36,7 +37,11 @@ export default function App() {
   //   Filters
 
   //   Categories
+  //   Fetch and set categories from api
   const { categories, loadingCategories, errorCategories } = useCategories();
+
+  const categoryResults = useMealsByCategory("Seafood");
+  console.log("par catégorie :", categoryResults.meals);
 
   const [selectedCategories, setSelectedCategories] = useState(() =>
     getStored("selectedCategories", [])

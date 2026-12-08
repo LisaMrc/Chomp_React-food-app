@@ -21,7 +21,7 @@ export function useCategories() {
 
         const onlyCategories = data.meals.map((meal) => meal.strCategory);
 
-        setCategories(onlyCategories);
+        setCategories(onlyCategories || []);
       } catch (error) {
         setErrorCategories(error.message);
       } finally {
