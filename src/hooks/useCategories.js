@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const API_URL = "https://www.themealdb.com/api/json/v1/1/categories.php";
+const API_URL = "https://www.themealdb.com/api/json/v1/1/list.php?c=list";
 
 export function useCategories() {
   const [categories, setCategories] = useState([]);
@@ -13,16 +13,15 @@ export function useCategories() {
     const fetchCategories = async () => {
       try {
         setLoadingCategories(true);
-
-        const response = await fetch(`${API_URL}/list.php?c=list`);
-
+        const response = await fetch(`${API_URL}`);
         if (!response.ok) {
-          throw new Error("Impossible de récupérer les catégories");
+          throw new Error("Failed to fetch categories");
         }
-
         const data = await response.json();
 
-        setCategories(data.meals || []);
+        const onlyCategories = data.meals.map((meal) => meal.strCategory);
+
+        setCategories(onlyCategories);
       } catch (error) {
         setErrorCategories(error.message);
       } finally {
@@ -39,5 +38,3 @@ export function useCategories() {
     errorCategories
   };
 }
-
-export default useCategories;

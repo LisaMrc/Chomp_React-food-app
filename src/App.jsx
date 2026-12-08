@@ -35,8 +35,8 @@ export default function App() {
 
   //   Filters
 
-//   Categories
-    const { categories, loadingCategories, errorCategories } = useCategories();
+  //   Categories
+  const { categories, loadingCategories, errorCategories } = useCategories();
 
   const [selectedCategories, setSelectedCategories] = useState(() =>
     getStored("selectedCategories", [])
