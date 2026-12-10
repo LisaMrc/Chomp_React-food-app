@@ -31,22 +31,27 @@ export default function App() {
   const searchResults = useMealSearch(search);
   const isSearching = search.trim() !== "";
 
-  //   Display
-  const { meals, loading, error } = isSearching ? searchResults : randomMeals;
-
   //   Filters
-
   //   Categories
   //   Fetch and set categories from api
   const { categories, loadingCategories, errorCategories } = useCategories();
 
-  const categoryResults = useMealsByCategory("Seafood");
-  console.log("par catégorie :", categoryResults.meals);
-
+  //   Manage category filtering
   const [selectedCategories, setSelectedCategories] = useState(() =>
     getStored("selectedCategories", [])
   );
+  const categoryResults = useMealsByCategory(selectedCategories[0]);
+  const isFilteringByCategory = selectedCategories.length !== 0;
+  console.log("selectedCategories :", selectedCategories);
 
+  //   Display
+  const { meals, loading, error } = isSearching
+    ? searchResults
+    : isFilteringByCategory
+      ? categoryResults
+      : randomMeals;
+
+  //   Other filters (wip)
   const [selectedAreas, setSelectedAreas] = useState(() =>
     getStored("selectedAreas", [])
   );
