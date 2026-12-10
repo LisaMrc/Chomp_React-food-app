@@ -10,9 +10,15 @@ export function useMealsByCategory(category) {
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    if (!category) {
+      setMeals([]);
+      return;
+    }
+
     const fetchMealsByCategory = async () => {
       try {
         setLoading(true);
+        setError(null);
         const response = await fetch(`${API_URL}${category}`);
 
         if (!response.ok) {
