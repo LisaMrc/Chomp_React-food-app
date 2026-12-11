@@ -11,7 +11,7 @@ import Filters from "./components/Filters";
 import { useRandomMeals } from "./hooks/useRandomMeals";
 import { useMealSearch } from "./hooks/useMealSearch";
 import { useCategories } from "./hooks/useCategories";
-import { useMealsByCategory } from "./hooks/useMealsByCategory";
+import { useMealsByCategories } from "./hooks/useMealsByCategories";
 
 function getStored(key, fallback) {
   try {
@@ -40,9 +40,8 @@ export default function App() {
   const [selectedCategories, setSelectedCategories] = useState(() =>
     getStored("selectedCategories", [])
   );
-  const categoryResults = useMealsByCategory(selectedCategories[0]);
+  const categoryResults = useMealsByCategories(selectedCategories);
   const isFilteringByCategory = selectedCategories.length !== 0;
-  console.log("selectedCategories :", selectedCategories);
 
   //   Display
   const { meals, loading, error } = isSearching
