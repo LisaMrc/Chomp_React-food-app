@@ -43,20 +43,28 @@ export default function App() {
   const categoryResults = useMealsByCategories(selectedCategories);
   const isFilteringByCategory = selectedCategories.length !== 0;
 
-// Search results, narrowed to the checked categories
-const filteredSearchMeals = (searchResults.meals || []).filter((meal) =>
-  selectedCategories.includes(meal.strCategory)
-);
+  //    Display
+  // Default
+  let displayed = randomMeals;
 
-//   Display
-const { meals, loading, error } =
-  isSearching && isFilteringByCategory
-    ? { ...searchResults, meals: filteredSearchMeals }
-    : isSearching
-      ? searchResults
-      : isFilteringByCategory
-        ? categoryResults
-        : randomMeals;
+  if (isSearching && isFilteringByCategory) {
+    // Keep only search results from checked categories
+    const filteredSearchMeals = (searchResults.meals || []).filter((meal) =>
+      selectedCategories.includes(meal.strCategory)
+    );
+
+    displayed = {
+      meals: filteredSearchMeals,
+      loading: searchResults.loading,
+      error: searchResults.error
+    };
+  } else if (isSearching) {
+    displayed = searchResults;
+  } else if (isFilteringByCategory) {
+    displayed = categoryResults;
+  }
+
+  const { meals, loading, error } = displayed;
 
   //   Other filters (wip)
   const [selectedAreas, setSelectedAreas] = useState(() =>
