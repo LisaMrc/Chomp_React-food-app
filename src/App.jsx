@@ -64,8 +64,6 @@ export default function App() {
     displayed = categoryResults;
   }
 
-  const { meals, loading, error } = displayed;
-
   //   Other filters (wip)
   const [selectedAreas, setSelectedAreas] = useState(() =>
     getStored("selectedAreas", [])
@@ -129,12 +127,12 @@ export default function App() {
   );
 
   const sortedMeals = useMemo(() => {
-    return [...meals].sort((a, b) =>
+    return [...displayed.meals].sort((a, b) =>
       mealsSortBy === "idMeal"
         ? Number(b.idMeal) - Number(a.idMeal)
         : a.strMeal.localeCompare(b.strMeal)
     );
-  }, [meals, mealsSortBy]);
+  }, [displayed.meals, mealsSortBy]);
 
   useEffect(() => {
     localStorage.setItem("search", JSON.stringify(search));
@@ -239,8 +237,8 @@ export default function App() {
 
       <MealGallery
         meals={sortedMeals}
-        loading={loading}
-        error={error}
+        loading={displayed.loading}
+        error={displayed.error}
         favorites={favorites}
         onToggleFavorite={toggleFavorite}
         isFiltering={isSearching}
