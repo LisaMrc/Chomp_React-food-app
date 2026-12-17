@@ -12,6 +12,7 @@ import { useRandomMeals } from "./hooks/useRandomMeals";
 import { useMealSearch } from "./hooks/useMealSearch";
 import { useCategories } from "./hooks/useCategories";
 import { useMealsByCategories } from "./hooks/useMealsByCategories";
+import { useAreas } from "./hooks/useAreas";
 
 function getStored(key, fallback) {
   try {
@@ -43,6 +44,17 @@ export default function App() {
   const categoryResults = useMealsByCategories(selectedCategories);
   const isFilteringByCategory = selectedCategories.length !== 0;
 
+  //   Areas
+  //   Fetch and set areas from api
+  const { areas, loadingAreas, errorAreas } = useAreas();
+
+  //   Manage category filtering
+  const [selectedAreas, setSelectedAreas] = useState(() =>
+    getStored("selectedAreas", [])
+  );
+  //   const areasResults = useMealsByAreas(selectedAreas);
+  //   const isFilteringByArea = selectedAreas.length !== 0;
+
   //    Display
   // Default
   let displayed = randomMeals;
@@ -65,11 +77,6 @@ export default function App() {
   }
 
   //   Other filters (wip)
-  const [selectedAreas, setSelectedAreas] = useState(() =>
-    getStored("selectedAreas", [])
-  );
-  const [areas, setAreas] = useState([]);
-
   const [selectedIngredients, setSelectedIngredients] = useState(() =>
     getStored("selectedIngredients", [])
   );
@@ -81,8 +88,6 @@ export default function App() {
   const [tags, setTags] = useState([]);
 
   useEffect(() => {
-    setAreas([...new Set(MealsData.map((meal) => meal.strArea))]);
-
     const allIngredients = new Set();
     MealsData.forEach((meal) => {
       for (let i = 1; i <= 20; i++) {
@@ -133,7 +138,7 @@ export default function App() {
     );
   };
 
-//   Storage use effect
+  //   Storage use effect
   useEffect(() => {
     localStorage.setItem("search", JSON.stringify(search));
     localStorage.setItem("mealsSortBy", JSON.stringify(mealsSortBy));
