@@ -80,16 +80,6 @@ export default function App() {
   );
   const [tags, setTags] = useState([]);
 
-  //   Favorites (WIP)
-  const [favorites, setFavorites] = useState(() => {
-    try {
-      const stored = localStorage.getItem("favorites");
-      return stored ? JSON.parse(stored) : [];
-    } catch {
-      return [];
-    }
-  });
-
   useEffect(() => {
     setAreas([...new Set(MealsData.map((meal) => meal.strArea))]);
 
@@ -111,16 +101,6 @@ export default function App() {
     setTags([...allTags].sort());
   }, []);
 
-  useEffect(() => {
-    localStorage.setItem("favorites", JSON.stringify(favorites));
-  }, [favorites]);
-
-  const toggleFavorite = (id) => {
-    setFavorites((prev) =>
-      prev.includes(id) ? prev.filter((favId) => favId !== id) : [...prev, id]
-    );
-  };
-
   //   Sort
   const [mealsSortBy, setMealsSortBy] = useState(() =>
     getStored("mealsSortBy", "idMeal")
@@ -134,6 +114,26 @@ export default function App() {
     );
   }, [displayed.meals, mealsSortBy]);
 
+  //   Favorites (WIP)
+  const [favorites, setFavorites] = useState(() => {
+    try {
+      const stored = localStorage.getItem("favorites");
+      return stored ? JSON.parse(stored) : [];
+    } catch {
+      return [];
+    }
+  });
+  useEffect(() => {
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+  }, [favorites]);
+
+  const toggleFavorite = (id) => {
+    setFavorites((prev) =>
+      prev.includes(id) ? prev.filter((favId) => favId !== id) : [...prev, id]
+    );
+  };
+
+//   Storage use effect
   useEffect(() => {
     localStorage.setItem("search", JSON.stringify(search));
     localStorage.setItem("mealsSortBy", JSON.stringify(mealsSortBy));
@@ -156,6 +156,7 @@ export default function App() {
     selectedTags
   ]);
 
+  //   Handle change functions (WIP)
   const handleCategoryChange = (category) => {
     setSelectedCategories((prev) =>
       prev.includes(category)
