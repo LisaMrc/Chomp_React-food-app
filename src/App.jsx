@@ -13,6 +13,7 @@ import { useMealSearch } from "./hooks/useMealSearch";
 import { useCategories } from "./hooks/useCategories";
 import { useMealsByCategories } from "./hooks/useMealsByCategories";
 import { useAreas } from "./hooks/useAreas";
+import { useMealsByAreas } from "./hooks/useMealsByAreas";
 
 function getStored(key, fallback) {
   try {
@@ -48,12 +49,12 @@ export default function App() {
   //   Fetch and set areas from api
   const { areas, loadingAreas, errorAreas } = useAreas();
 
-  //   Manage category filtering
+  //   Manage area filtering
   const [selectedAreas, setSelectedAreas] = useState(() =>
     getStored("selectedAreas", [])
   );
-  //   const areasResults = useMealsByAreas(selectedAreas);
-  //   const isFilteringByArea = selectedAreas.length !== 0;
+    const areasResults = useMealsByAreas(selectedAreas);
+    const isFilteringByArea = selectedAreas.length !== 0;
 
   //    Display
   // Default
