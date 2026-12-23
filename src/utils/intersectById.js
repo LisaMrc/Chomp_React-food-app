@@ -1,5 +1,5 @@
 export function intersectById(lists) {
-  // if nothing : probably no filter is on => return nothing, program will switch to default (random recipes)
+  // No lists to intersect: return no meals (App should not call this without an active filter)
   if (lists.length === 0) {
     return [];
   }
@@ -9,7 +9,7 @@ export function intersectById(lists) {
   // By default, displayed meals = 1st list
   let finalList = safeLists[0];
 
-  // Iterate on the list of lists
+  // If not, iterate on the list of lists
   for (let i = 1; i < safeLists.length; i++) {
     // Here's the basket of what we're gonna keep (empty at each turn)
     let kept = [];
