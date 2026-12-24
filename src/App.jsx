@@ -15,6 +15,8 @@ import { useMealsByCategories } from "./hooks/useMealsByCategories";
 import { useAreas } from "./hooks/useAreas";
 import { useMealsByAreas } from "./hooks/useMealsByAreas";
 import { intersectById } from "./utils/intersectById";
+import { useIngredients } from "./hooks/useIngredients";
+import { useMealsByIngredients } from "./hooks/useMealsByIngredients";
 
 function getStored(key, fallback) {
   try {
@@ -47,15 +49,21 @@ export default function App() {
   const isFilteringByCategory = selectedCategories.length !== 0;
 
   //   Areas
-  //   Fetch and set areas from api
   const { areas, loadingAreas, errorAreas } = useAreas();
-
-  //   Manage area filtering
   const [selectedAreas, setSelectedAreas] = useState(() =>
     getStored("selectedAreas", [])
   );
   const areaResults = useMealsByAreas(selectedAreas);
   const isFilteringByArea = selectedAreas.length !== 0;
+
+  //   Ingredients
+  const { ingredients, loadingIngredients, errorIngredients } =
+    useIngredients();
+  const [selectedIngredients, setSelectedIngredients] = useState(() =>
+    getStored("selectedIngredients", [])
+  );
+  const ingredientResults = useMealsByIngredients(selectedIngredients);
+  const isFilteringByIngredient = selectedIngredients.length !== 0;
 
   //    Display
   // Default
@@ -76,6 +84,10 @@ export default function App() {
     lists.push(areaResults.meals);
     activeHooks.push(areaResults);
   }
+  if (isFilteringByIngredient) {
+    lists.push(ingredientResults.meals);
+    activeHooks.push(ingredientResults);
+  }
 
   if (lists.length !== 0) {
     // check if any error happened
@@ -88,26 +100,12 @@ export default function App() {
   }
 
   //   Other filters (wip)
-  const [selectedIngredients, setSelectedIngredients] = useState(() =>
-    getStored("selectedIngredients", [])
-  );
-  const [ingredients, setIngredients] = useState([]);
-
   const [selectedTags, setSelectedTags] = useState(() =>
     getStored("selectedTags", [])
   );
   const [tags, setTags] = useState([]);
 
   useEffect(() => {
-    const allIngredients = new Set();
-    MealsData.forEach((meal) => {
-      for (let i = 1; i <= 20; i++) {
-        const ingredient = meal[`strIngredient${i}`]?.trim();
-        if (ingredient) allIngredients.add(ingredient);
-      }
-    });
-    setIngredients([...allIngredients].sort());
-
     const allTags = new Set();
     MealsData.forEach((meal) => {
       if (meal.strTags) {
