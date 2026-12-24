@@ -14,6 +14,7 @@ import { useCategories } from "./hooks/useCategories";
 import { useMealsByCategories } from "./hooks/useMealsByCategories";
 import { useAreas } from "./hooks/useAreas";
 import { useMealsByAreas } from "./hooks/useMealsByAreas";
+import { intersectById } from "./utils/intersectById";
 
 function getStored(key, fallback) {
   try {
@@ -59,20 +60,32 @@ export default function App() {
   //    Display
   // Default
   let displayed = randomMeals;
+  const activeHooks = [];
 
   //   Intersect filters
   const lists = [];
   if (isSearching) {
     lists.push(searchResults.meals);
+    activeHooks.push(searchResults);
   }
   if (isFilteringByCategory) {
     lists.push(categoryResults.meals);
+    activeHooks.push(categoryResults);
   }
   if (isFilteringByArea) {
     lists.push(areaResults.meals);
+    activeHooks.push(areaResults);
   }
 
-  console.log(lists);
+  if (lists.length !== 0) {
+    // check if any error happened
+    const error = activeHooks.some((hook) => hook.error);
+
+    // check if any hook is still loading
+    const loading = activeHooks.some((hook) => hook.loading);
+
+    displayed = { meals: intersectById(lists), loading, error };
+  }
 
   //   Other filters (wip)
   const [selectedIngredients, setSelectedIngredients] = useState(() =>
