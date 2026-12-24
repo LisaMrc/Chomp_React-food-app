@@ -9,7 +9,7 @@ export function intersectById(lists) {
   // By default, displayed meals = 1st list
   let finalList = safeLists[0];
 
-  // If not, iterate on the list of lists
+  // Iterate on the list of lists
   for (let i = 1; i < safeLists.length; i++) {
     // Here's the basket of what we're gonna keep (empty at each turn)
     let kept = [];

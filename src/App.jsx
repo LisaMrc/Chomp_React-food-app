@@ -53,29 +53,26 @@ export default function App() {
   const [selectedAreas, setSelectedAreas] = useState(() =>
     getStored("selectedAreas", [])
   );
-    const areasResults = useMealsByAreas(selectedAreas);
-    const isFilteringByArea = selectedAreas.length !== 0;
+  const areaResults = useMealsByAreas(selectedAreas);
+  const isFilteringByArea = selectedAreas.length !== 0;
 
   //    Display
   // Default
   let displayed = randomMeals;
 
-  if (isSearching && isFilteringByCategory) {
-    // Keep only search results from checked categories
-    const filteredSearchMeals = (searchResults.meals || []).filter((meal) =>
-      selectedCategories.includes(meal.strCategory)
-    );
-
-    displayed = {
-      meals: filteredSearchMeals,
-      loading: searchResults.loading,
-      error: searchResults.error
-    };
-  } else if (isSearching) {
-    displayed = searchResults;
-  } else if (isFilteringByCategory) {
-    displayed = categoryResults;
+  //   Intersect filters
+  const lists = [];
+  if (isSearching) {
+    lists.push(searchResults.meals);
   }
+  if (isFilteringByCategory) {
+    lists.push(categoryResults.meals);
+  }
+  if (isFilteringByArea) {
+    lists.push(areaResults.meals);
+  }
+
+  console.log(lists);
 
   //   Other filters (wip)
   const [selectedIngredients, setSelectedIngredients] = useState(() =>
