@@ -16,22 +16,14 @@ import { useMealsByAreas } from "./hooks/useMealsByAreas";
 import { intersectById } from "./utils/intersectById";
 import { useIngredients } from "./hooks/useIngredients";
 import { useMealsByIngredients } from "./hooks/useMealsByIngredients";
-
-function getStored(key, fallback) {
-  try {
-    const stored = localStorage.getItem(key);
-    return stored !== null ? JSON.parse(stored) : fallback;
-  } catch (e) {
-    return fallback;
-  }
-}
+import { useStoredState } from "./hooks/useStoredState";
 
 export default function App() {
   // Display random meals on start
   const randomMeals = useRandomMeals(12);
 
   //   Search
-  const [search, setSearch] = useState(() => getStored("search", ""));
+  const [search, setSearch] = useStoredState("search", "");
   const searchResults = useMealSearch(search);
   const isSearching = search.trim() !== "";
 
@@ -41,26 +33,20 @@ export default function App() {
   const { categories, loadingCategories, errorCategories } = useCategories();
 
   //   Manage category filtering
-  const [selectedCategories, setSelectedCategories] = useState(() =>
-    getStored("selectedCategories", [])
-  );
+  const [selectedCategories, setSelectedCategories] = useStoredState("selectedCategories", []);
   const categoryResults = useMealsByCategories(selectedCategories);
   const isFilteringByCategory = selectedCategories.length !== 0;
 
   //   Areas
   const { areas, loadingAreas, errorAreas } = useAreas();
-  const [selectedAreas, setSelectedAreas] = useState(() =>
-    getStored("selectedAreas", [])
-  );
+  const [selectedAreas, setSelectedAreas] = useStoredState("selectedAreas", []);
   const areaResults = useMealsByAreas(selectedAreas);
   const isFilteringByArea = selectedAreas.length !== 0;
 
   //   Ingredients
   const { ingredients, loadingIngredients, errorIngredients } =
     useIngredients();
-  const [selectedIngredients, setSelectedIngredients] = useState(() =>
-    getStored("selectedIngredients", [])
-  );
+  const [selectedIngredients, setSelectedIngredients] = useStoredState("selectedIngredients", []);
   const ingredientResults = useMealsByIngredients(selectedIngredients);
   const isFilteringByIngredient = selectedIngredients.length !== 0;
 
@@ -99,9 +85,7 @@ export default function App() {
   }
 
   //   Sort
-  const [mealsSortBy, setMealsSortBy] = useState(() =>
-    getStored("mealsSortBy", "idMeal")
-  );
+  const [mealsSortBy, setMealsSortBy] = useStoredState("mealsSortBy", "idMeal");
 
   const sortedMeals = useMemo(() => {
     return [...displayed.meals].sort((a, b) =>
@@ -129,27 +113,6 @@ export default function App() {
       prev.includes(id) ? prev.filter((favId) => favId !== id) : [...prev, id]
     );
   };
-
-  //   Storage use effect
-  useEffect(() => {
-    localStorage.setItem("search", JSON.stringify(search));
-    localStorage.setItem("mealsSortBy", JSON.stringify(mealsSortBy));
-    localStorage.setItem(
-      "selectedCategories",
-      JSON.stringify(selectedCategories)
-    );
-    localStorage.setItem("selectedAreas", JSON.stringify(selectedAreas));
-    localStorage.setItem(
-      "selectedIngredients",
-      JSON.stringify(selectedIngredients)
-    );
-  }, [
-    search,
-    mealsSortBy,
-    selectedCategories,
-    selectedAreas,
-    selectedIngredients
-  ]);
 
   //   Handle change functions (WIP)
   const handleCategoryChange = (category) => {
