@@ -1,6 +1,5 @@
 import "./App.css";
 import { useState, useMemo, useEffect } from "react";
-import MealsData from "./data/MealsData";
 import NewsSlider from "./components/NewsSlider";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -173,28 +172,6 @@ export default function App() {
         : [...prev, ingredient]
     );
   };
-
-  const filteredMealsData = useMemo(() => {
-    return MealsData.filter((meal) => {
-      const mealIngredients = [];
-      for (let i = 1; i <= 20; i++) {
-        if (meal[`strIngredient${i}`]) {
-          mealIngredients.push(meal[`strIngredient${i}`].trim());
-        }
-      }
-
-      return (
-        meal.strMeal.toLowerCase().includes(search.toLowerCase()) &&
-        (selectedAreas.length === 0 || selectedAreas.includes(meal.strArea)) &&
-        (selectedIngredients.length === 0 ||
-          selectedIngredients.every((ing) => mealIngredients.includes(ing)))
-      );
-    }).sort((a, b) =>
-      mealsSortBy === "idMeal"
-        ? (a.idMeal || 0) - (b.idMeal || 0)
-        : a.strMeal.localeCompare(b.strMeal)
-    );
-  }, [search, mealsSortBy, selectedAreas, selectedIngredients]);
 
   return (
     <div>
