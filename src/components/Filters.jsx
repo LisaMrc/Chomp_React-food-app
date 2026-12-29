@@ -72,7 +72,7 @@ export default function Filters({
         </div>
       </div>
 
-      <div className="dropdown tag-dropdown">
+      {/* <div className="dropdown tag-dropdown">
         <button className="dropdown-button">
           <span className="bold">Tags</span>
         </button>
@@ -88,7 +88,7 @@ export default function Filters({
             </label>
           ))}
         </div>
-      </div>
+      </div> */}
 
       <div className="dropdown">
         <select
