@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import MealsData from "../data/MealsData";
 import MealCard from "../components/MealCard";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";

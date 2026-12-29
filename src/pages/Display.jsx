@@ -1,6 +1,5 @@
 import "./Display.css";
 import { useParams } from "react-router-dom";
-import MealsData from "../data/MealsData.js";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import KitchenTimer from "../components/KitchenTimer";
