@@ -99,22 +99,6 @@ export default function App() {
     displayed = { meals: intersectById(lists), loading, error };
   }
 
-  //   Other filters (wip)
-  const [selectedTags, setSelectedTags] = useState(() =>
-    getStored("selectedTags", [])
-  );
-  const [tags, setTags] = useState([]);
-
-  useEffect(() => {
-    const allTags = new Set();
-    MealsData.forEach((meal) => {
-      if (meal.strTags) {
-        meal.strTags.split(",").forEach((tag) => allTags.add(tag.trim()));
-      }
-    });
-    setTags([...allTags].sort());
-  }, []);
-
   //   Sort
   const [mealsSortBy, setMealsSortBy] = useState(() =>
     getStored("mealsSortBy", "idMeal")
@@ -160,14 +144,11 @@ export default function App() {
       "selectedIngredients",
       JSON.stringify(selectedIngredients)
     );
-    localStorage.setItem("selectedTags", JSON.stringify(selectedTags));
   }, [
     search,
     mealsSortBy,
     selectedCategories,
     selectedAreas,
-    selectedIngredients,
-    selectedTags
   ]);
 
   //   Handle change functions (WIP)
@@ -193,12 +174,6 @@ export default function App() {
     );
   };
 
-  const handleTagChange = (tag) => {
-    setSelectedTags((prev) =>
-      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
-    );
-  };
-
   const filteredMealsData = useMemo(() => {
     return MealsData.filter((meal) => {
       const mealIngredients = [];
@@ -208,24 +183,18 @@ export default function App() {
         }
       }
 
-      const mealTags = meal.strTags
-        ? meal.strTags.split(",").map((tag) => tag.trim())
-        : [];
-
       return (
         meal.strMeal.toLowerCase().includes(search.toLowerCase()) &&
         (selectedAreas.length === 0 || selectedAreas.includes(meal.strArea)) &&
         (selectedIngredients.length === 0 ||
-          selectedIngredients.every((ing) => mealIngredients.includes(ing))) &&
-        (selectedTags.length === 0 ||
-          selectedTags.every((tag) => mealTags.includes(tag)))
+          selectedIngredients.every((ing) => mealIngredients.includes(ing)))
       );
     }).sort((a, b) =>
       mealsSortBy === "idMeal"
         ? (a.idMeal || 0) - (b.idMeal || 0)
         : a.strMeal.localeCompare(b.strMeal)
     );
-  }, [search, mealsSortBy, selectedAreas, selectedIngredients, selectedTags]);
+  }, [search, mealsSortBy, selectedAreas, selectedIngredients]);
 
   return (
     <div>
@@ -243,9 +212,6 @@ export default function App() {
         ingredients={ingredients}
         selectedIngredients={selectedIngredients}
         handleIngredientChange={handleIngredientChange}
-        tags={tags}
-        selectedTags={selectedTags}
-        handleTagChange={handleTagChange}
         mealsSortBy={mealsSortBy}
         setMealsSortBy={setMealsSortBy}
       />

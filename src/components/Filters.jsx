@@ -10,9 +10,6 @@ export default function Filters({
   ingredients,
   selectedIngredients,
   handleIngredientChange,
-  tags,
-  selectedTags,
-  handleTagChange,
   mealsSortBy,
   setMealsSortBy
 }) {
@@ -71,24 +68,6 @@ export default function Filters({
           ))}
         </div>
       </div>
-
-      {/* <div className="dropdown tag-dropdown">
-        <button className="dropdown-button">
-          <span className="bold">Tags</span>
-        </button>
-        <div className="dropdown-content">
-          {tags.map((tag) => (
-            <label key={tag} className="tag-item">
-              <input
-                type="checkbox"
-                checked={selectedTags.includes(tag)}
-                onChange={() => handleTagChange(tag)}
-              />
-              {tag}
-            </label>
-          ))}
-        </div>
-      </div> */}
 
       <div className="dropdown">
         <select
