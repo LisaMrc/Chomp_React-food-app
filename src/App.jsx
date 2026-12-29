@@ -148,6 +148,7 @@ export default function App() {
     mealsSortBy,
     selectedCategories,
     selectedAreas,
+    selectedIngredients
   ]);
 
   //   Handle change functions (WIP)
