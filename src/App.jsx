@@ -1,99 +1,34 @@
+import { useEffect, useState } from "react";
 import "./App.css";
-import { useState, useMemo, useEffect } from "react";
-import NewsSlider from "./components/NewsSlider";
-import Navbar from "./components/Navbar";
+import Filters from "./components/Filters";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import MealGallery from "./components/MealGallery";
+import Navbar from "./components/Navbar";
+import NewsSlider from "./components/NewsSlider";
 import Searchbar from "./components/Searchbar";
-import Filters from "./components/Filters";
-import { useRandomMeals } from "./hooks/useRandomMeals";
-import { useMealSearch } from "./hooks/useMealSearch";
-import { useCategories } from "./hooks/useCategories";
-import { useMealsByCategories } from "./hooks/useMealsByCategories";
-import { useAreas } from "./hooks/useAreas";
-import { useMealsByAreas } from "./hooks/useMealsByAreas";
-import { intersectById } from "./utils/intersectById";
-import { useIngredients } from "./hooks/useIngredients";
-import { useMealsByIngredients } from "./hooks/useMealsByIngredients";
-import { useStoredState } from "./hooks/useStoredState";
+import { useFilters } from "./hooks/useFilters";
 
 export default function App() {
-  // Display random meals on start
-  const randomMeals = useRandomMeals(12);
-
-  //   Search
-  const [search, setSearch] = useStoredState("search", "");
-  const searchResults = useMealSearch(search);
-  const isSearching = search.trim() !== "";
-
-  //   Filters
-  //   Categories
-  //   Fetch and set categories from api
-  const { categories, loadingCategories, errorCategories } = useCategories();
-
-  //   Manage category filtering
-  const [selectedCategories, setSelectedCategories] = useStoredState("selectedCategories", []);
-  const categoryResults = useMealsByCategories(selectedCategories);
-  const isFilteringByCategory = selectedCategories.length !== 0;
-
-  //   Areas
-  const { areas, loadingAreas, errorAreas } = useAreas();
-  const [selectedAreas, setSelectedAreas] = useStoredState("selectedAreas", []);
-  const areaResults = useMealsByAreas(selectedAreas);
-  const isFilteringByArea = selectedAreas.length !== 0;
-
-  //   Ingredients
-  const { ingredients, loadingIngredients, errorIngredients } =
-    useIngredients();
-  const [selectedIngredients, setSelectedIngredients] = useStoredState("selectedIngredients", []);
-  const ingredientResults = useMealsByIngredients(selectedIngredients);
-  const isFilteringByIngredient = selectedIngredients.length !== 0;
-
-  //    Display
-  // Default
-  let displayed = randomMeals;
-  const activeHooks = [];
-
-  //   Intersect filters
-  const lists = [];
-  if (isSearching) {
-    lists.push(searchResults.meals);
-    activeHooks.push(searchResults);
-  }
-  if (isFilteringByCategory) {
-    lists.push(categoryResults.meals);
-    activeHooks.push(categoryResults);
-  }
-  if (isFilteringByArea) {
-    lists.push(areaResults.meals);
-    activeHooks.push(areaResults);
-  }
-  if (isFilteringByIngredient) {
-    lists.push(ingredientResults.meals);
-    activeHooks.push(ingredientResults);
-  }
-
-  if (lists.length !== 0) {
-    // check if any error happened
-    const error = activeHooks.some((hook) => hook.error);
-
-    // check if any hook is still loading
-    const loading = activeHooks.some((hook) => hook.loading);
-
-    displayed = { meals: intersectById(lists), loading, error };
-  }
-
-  //   Sort
-  const [mealsSortBy, setMealsSortBy] = useStoredState("mealsSortBy", "idMeal");
-
-  const sortedMeals = useMemo(() => {
-    return [...displayed.meals].sort((a, b) =>
-      mealsSortBy === "idMeal"
-        ? Number(b.idMeal) - Number(a.idMeal)
-        : a.strMeal.localeCompare(b.strMeal)
-    );
-  }, [displayed.meals, mealsSortBy]);
+  const {
+    search,
+    setSearch,
+    isSearching,
+    categories,
+    selectedCategories,
+    handleCategoryChange,
+    areas,
+    selectedAreas,
+    handleAreaChange,
+    ingredients,
+    selectedIngredients,
+    handleIngredientChange,
+    mealsSortBy,
+    setMealsSortBy,
+    sortedMeals,
+    loading,
+    error
+  } = useFilters();
 
   //   Favorites (WIP)
   const [favorites, setFavorites] = useState(() => {
@@ -111,29 +46,6 @@ export default function App() {
   const toggleFavorite = (id) => {
     setFavorites((prev) =>
       prev.includes(id) ? prev.filter((favId) => favId !== id) : [...prev, id]
-    );
-  };
-
-  //   Handle change functions (WIP)
-  const handleCategoryChange = (category) => {
-    setSelectedCategories((prev) =>
-      prev.includes(category)
-        ? prev.filter((c) => c !== category)
-        : [...prev, category]
-    );
-  };
-
-  const handleAreaChange = (area) => {
-    setSelectedAreas((prev) =>
-      prev.includes(area) ? prev.filter((a) => a !== area) : [...prev, area]
-    );
-  };
-
-  const handleIngredientChange = (ingredient) => {
-    setSelectedIngredients((prev) =>
-      prev.includes(ingredient)
-        ? prev.filter((ing) => ing !== ingredient)
-        : [...prev, ingredient]
     );
   };
 
@@ -159,8 +71,8 @@ export default function App() {
 
       <MealGallery
         meals={sortedMeals}
-        loading={displayed.loading}
-        error={displayed.error}
+        loading={loading}
+        error={error}
         favorites={favorites}
         onToggleFavorite={toggleFavorite}
         isFiltering={isSearching}
